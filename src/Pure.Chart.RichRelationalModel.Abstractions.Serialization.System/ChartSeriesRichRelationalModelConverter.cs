@@ -16,7 +16,8 @@ internal sealed record ChartSeriesRichRelationalModelJsonModel
             ((IChartSeriesRelationalModel)model).Legend,
             ((IChartSeriesRelationalModel)model).XAxisSource,
             ((IChartSeriesRelationalModel)model).YAxisSource,
-            ((IChartSeriesRelationalModel)model).LineType
+            ((IChartSeriesRelationalModel)model).LineType,
+            ((IChartSeriesRelationalModel)model).Color
         )
     { }
 
@@ -27,7 +28,8 @@ internal sealed record ChartSeriesRichRelationalModelJsonModel
         IString legend,
         IString xAxisSource,
         IString yAxisSource,
-        IString lineType
+        IString lineType,
+        IString color
     )
     {
         Id = id;
@@ -36,6 +38,7 @@ internal sealed record ChartSeriesRichRelationalModelJsonModel
         XAxisSource = xAxisSource;
         YAxisSource = yAxisSource;
         LineType = lineType;
+        Color = color;
     }
 
     public IGuid Id { get; }
@@ -49,6 +52,8 @@ internal sealed record ChartSeriesRichRelationalModelJsonModel
     public IString YAxisSource { get; }
 
     public IString LineType { get; }
+
+    public IString Color { get; }
 }
 
 public sealed class ChartSeriesRichRelationalModelConverter

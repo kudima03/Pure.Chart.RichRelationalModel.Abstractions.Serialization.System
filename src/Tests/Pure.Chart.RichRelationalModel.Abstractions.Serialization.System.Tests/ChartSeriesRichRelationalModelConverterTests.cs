@@ -43,6 +43,7 @@ public sealed record ChartSeriesRichRelationalModelConverterTests
         IString xAxisSource = new RandomString(new Char('a'), new Char('z'));
         IString yAxisSource = new RandomString(new Char('a'), new Char('z'));
         IString lineType = new RandomString(new Char('a'), new Char('z'));
+        IString color = new RandomString(new Char('a'), new Char('z'));
 
         IChartSeriesRichRelationalModel series = new ChartSeriesRichRelationalModelDouble(
             id,
@@ -50,7 +51,8 @@ public sealed record ChartSeriesRichRelationalModelConverterTests
             legend,
             xAxisSource,
             yAxisSource,
-            lineType
+            lineType,
+            color
         );
 
         string serialized = JsonSerializer.Serialize(series, _options);
@@ -63,7 +65,8 @@ public sealed record ChartSeriesRichRelationalModelConverterTests
               "Legend": "{{legend.TextValue}}",
               "XAxisSource": "{{xAxisSource.TextValue}}",
               "YAxisSource": "{{yAxisSource.TextValue}}",
-              "LineType": "{{lineType.TextValue}}"
+              "LineType": "{{lineType.TextValue}}",
+              "Color": "{{color.TextValue}}"
             }
             """,
             serialized
@@ -79,6 +82,7 @@ public sealed record ChartSeriesRichRelationalModelConverterTests
         IString xAxisSource = new RandomString(new Char('a'), new Char('z'));
         IString yAxisSource = new RandomString(new Char('a'), new Char('z'));
         IString lineType = new RandomString(new Char('a'), new Char('z'));
+        IString color = new RandomString(new Char('a'), new Char('z'));
 
         string input = $$"""
             {
@@ -87,7 +91,8 @@ public sealed record ChartSeriesRichRelationalModelConverterTests
               "Legend": "{{legend.TextValue}}",
               "XAxisSource": "{{xAxisSource.TextValue}}",
               "YAxisSource": "{{yAxisSource.TextValue}}",
-              "LineType": "{{lineType.TextValue}}"
+              "LineType": "{{lineType.TextValue}}",
+              "Color": "{{color.TextValue}}"
             }
             """;
 
@@ -99,7 +104,8 @@ public sealed record ChartSeriesRichRelationalModelConverterTests
                     legend,
                     xAxisSource,
                     yAxisSource,
-                    lineType
+                    lineType,
+                    color
                 )
             ).SequenceEqual(
                 new ChartSeriesRelationalModelHash(
@@ -121,6 +127,7 @@ public sealed record ChartSeriesRichRelationalModelConverterTests
         IString xAxisSource = new RandomString(new Char('a'), new Char('z'));
         IString yAxisSource = new RandomString(new Char('a'), new Char('z'));
         IString lineType = new RandomString(new Char('a'), new Char('z'));
+        IString color = new RandomString(new Char('a'), new Char('z'));
 
         IChartSeriesRichRelationalModel series = new ChartSeriesRichRelationalModelDouble(
             id,
@@ -128,7 +135,8 @@ public sealed record ChartSeriesRichRelationalModelConverterTests
             legend,
             xAxisSource,
             yAxisSource,
-            lineType
+            lineType,
+            color
         );
 
         IChartSeriesRichRelationalModel deserialized =

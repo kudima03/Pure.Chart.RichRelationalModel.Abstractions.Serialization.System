@@ -23,7 +23,7 @@
 
 `ChartRichRelationalModelAbstractionsConverters` is the entry point — enumerate it to register all converters at once.
 
-A series is written as an object with `Id`, `ChartId`, `Legend`, `XAxisSource`, `YAxisSource` and `LineType`. `ChartRichRelationalModelConverter` writes each entry of `Series` in the same shape.
+A series is written as an object with `Id`, `ChartId`, `Legend`, `XAxisSource`, `YAxisSource`, `LineType` and `Color` (a hex color such as `#1f77b4`). `ChartRichRelationalModelConverter` writes each entry of `Series` in the same shape.
 
 ```json
 {
@@ -32,13 +32,14 @@ A series is written as an object with `Id`, `ChartId`, `Legend`, `XAxisSource`, 
   "Legend": "Revenue",
   "XAxisSource": "month",
   "YAxisSource": "revenue",
-  "LineType": "dashed"
+  "LineType": "dashed",
+  "Color": "#1f77b4"
 }
 ```
 
 ## Dependencies
 
-- [`Pure.Chart.RichRelationalModel.Abstractions`](https://github.com/kudima03/Pure.Chart.RichRelationalModel.Abstractions/tree/0.1.0-preview.5.0.0) — composite `IChart*RichRelationalModel` interfaces that combine the base chart model interfaces with their relational model counterparts
+- [`Pure.Chart.RichRelationalModel.Abstractions`](https://github.com/kudima03/Pure.Chart.RichRelationalModel.Abstractions/tree/0.1.0-preview.6.0.0) — composite `IChart*RichRelationalModel` interfaces that combine the base chart model interfaces with their relational model counterparts
 
 This package does **not** reference a converter for `IGuid` and `IString`, the types of the chart ids, titles, legends and similar properties. Those converters come from [`Pure.Primitives.Abstractions.Serialization.System`](https://github.com/kudima03/Pure.Primitives.Abstractions.Serialization.System) (`PrimitiveConverters`), which you install and register yourself (see [Installation](#installation) and [Usage](#usage)).
 
