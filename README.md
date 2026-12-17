@@ -5,7 +5,7 @@
 [![.NET build & test](https://github.com/kudima03/Pure.Chart.RichRelationalModel.Abstractions.Serialization.System/actions/workflows/build-and-test.yml/badge.svg?branch=main)](https://github.com/kudima03/Pure.Chart.RichRelationalModel.Abstractions.Serialization.System/actions/workflows/build-and-test.yml)
 [![Build and Deploy](https://github.com/kudima03/Pure.Chart.RichRelationalModel.Abstractions.Serialization.System/actions/workflows/publish-nuget.yml/badge.svg?branch=main)](https://github.com/kudima03/Pure.Chart.RichRelationalModel.Abstractions.Serialization.System/actions/workflows/publish-nuget.yml)
 [![NuGet](https://img.shields.io/nuget/v/Pure.Chart.RichRelationalModel.Abstractions.Serialization.System)](https://www.nuget.org/packages/Pure.Chart.RichRelationalModel.Abstractions.Serialization.System)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE.txt)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ## Overview
 
