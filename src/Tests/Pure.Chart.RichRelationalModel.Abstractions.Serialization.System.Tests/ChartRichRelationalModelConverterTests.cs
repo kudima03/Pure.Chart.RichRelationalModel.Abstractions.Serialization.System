@@ -65,6 +65,7 @@ public sealed record ChartRichRelationalModelConverterTests
         IString xAxisSource = new RandomString(new Char('a'), new Char('z'));
         IString yAxisSource = new RandomString(new Char('a'), new Char('z'));
         IString lineType = new RandomString(new Char('a'), new Char('z'));
+        IString color = new RandomString(new Char('a'), new Char('z'));
         ChartSeriesRichRelationalModelDouble series =
             new ChartSeriesRichRelationalModelDouble(
                 seriesId,
@@ -72,7 +73,8 @@ public sealed record ChartRichRelationalModelConverterTests
                 seriesLegend,
                 xAxisSource,
                 yAxisSource,
-                lineType
+                lineType,
+                color
             );
 
         IChartRichRelationalModel chart = new ChartRichRelationalModel(
@@ -118,7 +120,8 @@ public sealed record ChartRichRelationalModelConverterTests
                   "Legend": "{{seriesLegend.TextValue}}",
                   "XAxisSource": "{{xAxisSource.TextValue}}",
                   "YAxisSource": "{{yAxisSource.TextValue}}",
-                  "LineType": "{{lineType.TextValue}}"
+                  "LineType": "{{lineType.TextValue}}",
+                  "Color": "{{color.TextValue}}"
                 }
               ]
             }
@@ -150,6 +153,7 @@ public sealed record ChartRichRelationalModelConverterTests
         IString xAxisSource = new RandomString(new Char('a'), new Char('z'));
         IString yAxisSource = new RandomString(new Char('a'), new Char('z'));
         IString lineType = new RandomString(new Char('a'), new Char('z'));
+        IString color = new RandomString(new Char('a'), new Char('z'));
 
         IChartRichRelationalModel expected = new ChartRichRelationalModel(
             chartId,
@@ -168,7 +172,8 @@ public sealed record ChartRichRelationalModelConverterTests
                     seriesLegend,
                     xAxisSource,
                     yAxisSource,
-                    lineType
+                    lineType,
+                    color
                 ),
             ]
         );
@@ -201,7 +206,8 @@ public sealed record ChartRichRelationalModelConverterTests
                   "Legend": "{{seriesLegend.TextValue}}",
                   "XAxisSource": "{{xAxisSource.TextValue}}",
                   "YAxisSource": "{{yAxisSource.TextValue}}",
-                  "LineType": "{{lineType.TextValue}}"
+                  "LineType": "{{lineType.TextValue}}",
+                  "Color": "{{color.TextValue}}"
                 }
               ]
             }
@@ -242,6 +248,7 @@ public sealed record ChartRichRelationalModelConverterTests
         IString xAxisSource = new RandomString(new Char('a'), new Char('z'));
         IString yAxisSource = new RandomString(new Char('a'), new Char('z'));
         IString lineType = new RandomString(new Char('a'), new Char('z'));
+        IString color = new RandomString(new Char('a'), new Char('z'));
 
         IChartRichRelationalModel chart = new ChartRichRelationalModel(
             chartId,
@@ -260,7 +267,8 @@ public sealed record ChartRichRelationalModelConverterTests
                     seriesLegend,
                     xAxisSource,
                     yAxisSource,
-                    lineType
+                    lineType,
+                    color
                 ),
             ]
         );
@@ -372,19 +380,22 @@ public sealed record ChartRichRelationalModelConverterTests
                     new RandomString(new Char('a'), new Char('z')),
                     new RandomString(new Char('a'), new Char('z')),
                     new RandomString(new Char('a'), new Char('z')),
-                    new RandomString(new Char('a'), new Char('z'))
-                ),
-                new ChartSeriesRichRelationalModelDouble(
-                    new Guid(),
-                    new Guid(),
-                    new RandomString(new Char('a'), new Char('z')),
-                    new RandomString(new Char('a'), new Char('z')),
                     new RandomString(new Char('a'), new Char('z')),
                     new RandomString(new Char('a'), new Char('z'))
                 ),
                 new ChartSeriesRichRelationalModelDouble(
                     new Guid(),
                     new Guid(),
+                    new RandomString(new Char('a'), new Char('z')),
+                    new RandomString(new Char('a'), new Char('z')),
+                    new RandomString(new Char('a'), new Char('z')),
+                    new RandomString(new Char('a'), new Char('z')),
+                    new RandomString(new Char('a'), new Char('z'))
+                ),
+                new ChartSeriesRichRelationalModelDouble(
+                    new Guid(),
+                    new Guid(),
+                    new RandomString(new Char('a'), new Char('z')),
                     new RandomString(new Char('a'), new Char('z')),
                     new RandomString(new Char('a'), new Char('z')),
                     new RandomString(new Char('a'), new Char('z')),

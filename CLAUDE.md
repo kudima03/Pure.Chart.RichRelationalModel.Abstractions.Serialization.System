@@ -26,11 +26,11 @@ This is a **converter library** — it provides `System.Text.Json` converters fo
 - `ChartRichRelationalModelConverter` — `JsonConverter<IChartRichRelationalModel>`
 - `ChartTypeRichRelationalModelConverter` — `JsonConverter<IChartTypeRichRelationalModel>`
 - `AxisRichRelationalModelConverter` — `JsonConverter<IAxisRichRelationalModel>`
-- `ChartSeriesRichRelationalModelConverter` — `JsonConverter<IChartSeriesRichRelationalModel>` (properties `Id`, `ChartId`, `Legend`, `XAxisSource`, `YAxisSource`, `LineType`)
+- `ChartSeriesRichRelationalModelConverter` — `JsonConverter<IChartSeriesRichRelationalModel>` (properties `Id`, `ChartId`, `Legend`, `XAxisSource`, `YAxisSource`, `LineType`, `Color`)
 
 Each converter uses an internal `sealed record` (e.g. `ChartRichRelationalModelJsonModel`) that implements the corresponding interface and is decorated with `[JsonConstructor]`. The `Read` method deserializes into the internal record; `Write` wraps the incoming interface value in the internal record before serializing, ensuring the full graph is always written with the expected shape.
 
-**`IChartRichRelationalModel` inherits from both `IChart` and `IChartRelationalModel`**, creating a diamond hierarchy. The internal record explicitly implements `IChart`'s covariant members (e.g. `IChartType IChart.Type`) to resolve the ambiguity — keep this pattern when adding new converters. `IChartSeriesRichRelationalModel` inherits `Legend`, `XAxisSource`, `YAxisSource` and `LineType` from both `IChartSeries` and `IChartSeriesRelationalModel`, so reading them from the interface is ambiguous; cast to `IChartSeriesRelationalModel` first, as the series JSON model's copy constructor does. `ChartRichRelationalModelConverter` writes nested series through `ChartSeriesRichRelationalModelConverter`, so series fields only need to be added to the series JSON model.
+**`IChartRichRelationalModel` inherits from both `IChart` and `IChartRelationalModel`**, creating a diamond hierarchy. The internal record explicitly implements `IChart`'s covariant members (e.g. `IChartType IChart.Type`) to resolve the ambiguity — keep this pattern when adding new converters. `IChartSeriesRichRelationalModel` inherits `Legend`, `XAxisSource`, `YAxisSource`, `LineType` and `Color` from both `IChartSeries` and `IChartSeriesRelationalModel`, so reading them from the interface is ambiguous; cast to `IChartSeriesRelationalModel` first, as the series JSON model's copy constructor does. `ChartRichRelationalModelConverter` writes nested series through `ChartSeriesRichRelationalModelConverter`, so series fields only need to be added to the series JSON model.
 
 **Multi-targeting:** net7.0, net8.0, net9.0, net10.0, net11.0. The library is **not** AOT-compatible (`IsAotCompatible` is not set).
 
