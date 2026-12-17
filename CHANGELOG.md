@@ -7,6 +7,20 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [0.1.0-preview.4.0.0] — 2026-12-17
+
+### Changed
+
+- **`ChartSeriesRichRelationalModelConverter`** now reads and writes a
+  `Color` property (a hex color string such as `#1f77b4`) after `LineType`,
+  matching the `IChartSeriesRichRelationalModel` contract in
+  `Pure.Chart.RichRelationalModel.Abstractions` 0.1.0-preview.6.0.0. Series
+  nested in **`ChartRichRelationalModelConverter`** include it as well. JSON
+  produced by earlier versions, which has no `Color`, is no longer compatible.
+- Requires `Pure.Chart.RichRelationalModel.Abstractions` 0.1.0-preview.6.0.0.
+- README usage now registers the primitive converters, and the license badge
+  links to the existing `LICENSE` file.
+
 ## [0.1.0-preview.3.1.0] — 2026-11-11
 
 ### Added
