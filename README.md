@@ -40,6 +40,8 @@ A series is written as an object with `Id`, `ChartId`, `Legend`, `XAxisSource`, 
 
 - [`Pure.Chart.RichRelationalModel.Abstractions`](https://github.com/kudima03/Pure.Chart.RichRelationalModel.Abstractions/tree/0.1.0-preview.5.0.0) — composite `IChart*RichRelationalModel` interfaces that combine the base chart model interfaces with their relational model counterparts
 
+This package does **not** reference a converter for `IGuid` and `IString`, the types of the chart ids, titles, legends and similar properties. Those converters come from [`Pure.Primitives.Abstractions.Serialization.System`](https://github.com/kudima03/Pure.Primitives.Abstractions.Serialization.System) (`PrimitiveConverters`), which you install and register yourself (see [Installation](#installation) and [Usage](#usage)).
+
 ## Target Frameworks
 
 - .NET 7
@@ -52,7 +54,10 @@ A series is written as an object with `Id`, `ChartId`, `Legend`, `XAxisSource`, 
 
 ```
 dotnet add package Pure.Chart.RichRelationalModel.Abstractions.Serialization.System
+dotnet add package Pure.Primitives.Abstractions.Serialization.System --version 0.1.0-preview.0.3.0
 ```
+
+`Pure.Primitives.Abstractions.Serialization.System` provides `PrimitiveConverters`, which write an `IGuid` as a GUID string and an `IString` as a JSON string. Without them, `IGuid` values are written as `{"GuidValue":"..."}` objects and `IString` values as arrays of `{"CharValue":"x"}` objects, and reading the JSON back throws `NotSupportedException`.
 
 ## Usage
 
@@ -60,14 +65,22 @@ dotnet add package Pure.Chart.RichRelationalModel.Abstractions.Serialization.Sys
 using System.Text.Json;
 using Pure.Chart.RichRelationalModel.Abstractions;
 using Pure.Chart.RichRelationalModel.Abstractions.Serialization.System;
+using Pure.Primitives.Abstractions.Serialization.System;
 
 JsonSerializerOptions options = new JsonSerializerOptions();
+
+// IGuid and IString converters; register them in addition to the chart converters.
+foreach (JsonConverter converter in new PrimitiveConverters())
+{
+    options.Converters.Add(converter);
+}
 
 foreach (JsonConverter converter in new ChartRichRelationalModelAbstractionsConverters())
 {
     options.Converters.Add(converter);
 }
 
+// chart is any IChartRichRelationalModel
 string json = JsonSerializer.Serialize(chart, options);
 IChartRichRelationalModel deserialized =
     JsonSerializer.Deserialize<IChartRichRelationalModel>(json, options)!;
