@@ -34,7 +34,7 @@ Each converter uses an internal `sealed record` (e.g. `ChartRichRelationalModelJ
 
 **Multi-targeting:** net7.0, net8.0, net9.0, net10.0, net11.0. The library is **not** AOT-compatible (`IsAotCompatible` is not set).
 
-**Package validation:** `EnablePackageValidation = true` with `PackageValidationBaselineVersion = 0.1.0-preview.2.0.0`. Breaking API changes fail the build.
+**Package validation:** `EnablePackageValidation = true` with `PackageValidationBaselineVersion = 0.1.0-preview.4.0.1`. Breaking API changes fail the build.
 
 **Publishing:** triggered by pushing a semver tag (`*.*.*`). The tag value becomes `PackageVersion`.
 
