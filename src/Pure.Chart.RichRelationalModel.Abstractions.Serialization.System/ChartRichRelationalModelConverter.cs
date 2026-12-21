@@ -15,12 +15,30 @@ internal sealed record ChartRichRelationalModelJsonModel : IChartRichRelationalM
             ((IChartRelationalModel)model).Title,
             ((IChartRelationalModel)model).Description,
             model.TypeId,
-            (IChartTypeRichRelationalModel)model.Type,
+            model.Type as IChartTypeRichRelationalModel
+                ?? new ChartTypeRichRelationalModelJsonModel(
+                    model.TypeId,
+                    model.Type.Name
+                ),
             model.XAxisId,
-            (IAxisRichRelationalModel)model.XAxis,
+            model.XAxis as IAxisRichRelationalModel
+                ?? new AxisRichRelationalModelJsonModel(
+                    model.XAxisId,
+                    model.XAxis.Legend
+                ),
             model.YAxisId,
-            (IAxisRichRelationalModel)model.YAxis,
-            model.Series.Cast<IChartSeriesRichRelationalModel>()
+            model.YAxis as IAxisRichRelationalModel
+                ?? new AxisRichRelationalModelJsonModel(
+                    model.YAxisId,
+                    model.YAxis.Legend
+                ),
+            model.Series.Select(series =>
+                series as IChartSeriesRichRelationalModel
+                ?? throw new JsonException(
+                    "A chart series without an Id cannot be written: "
+                        + "the series must be an IChartSeriesRichRelationalModel."
+                )
+            )
         )
     { }
 

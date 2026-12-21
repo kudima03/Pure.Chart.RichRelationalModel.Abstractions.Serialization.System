@@ -603,4 +603,161 @@ public sealed record ChartRichRelationalModelConverterTests
             )
         );
     }
+
+    [Fact]
+    public void WritePlainTypeAndAxesAsRich()
+    {
+        Guid chartId = new Guid();
+        IString title = new RandomString(new Char('a'), new Char('z'));
+        IString description = new RandomString(new Char('a'), new Char('z'));
+        Guid typeId = new Guid();
+        IString typeName = new RandomString(new Char('a'), new Char('z'));
+        Guid xAxisId = new Guid();
+        IString xAxisLegend = new RandomString(new Char('a'), new Char('z'));
+        Guid yAxisId = new Guid();
+        IString yAxisLegend = new RandomString(new Char('a'), new Char('z'));
+        ChartSeriesRichRelationalModelDouble series =
+            new ChartSeriesRichRelationalModelDouble(
+                new Guid(),
+                chartId,
+                new RandomString(new Char('a'), new Char('z')),
+                new RandomString(new Char('a'), new Char('z')),
+                new RandomString(new Char('a'), new Char('z')),
+                new RandomString(new Char('a'), new Char('z')),
+                new RandomString(new Char('a'), new Char('z'))
+            );
+
+        IChartRichRelationalModel plain = new ChartRichRelationalModel(
+            chartId,
+            title,
+            description,
+            typeId,
+            new ChartTypeDouble(typeName),
+            xAxisId,
+            new AxisDouble(xAxisLegend),
+            yAxisId,
+            new AxisDouble(yAxisLegend),
+            [series]
+        );
+
+        IChartRichRelationalModel rich = new ChartRichRelationalModel(
+            chartId,
+            title,
+            description,
+            typeId,
+            new ChartTypeRichRelationalModel(typeId, typeName),
+            xAxisId,
+            new AxisRichRelationalModel(xAxisId, xAxisLegend),
+            yAxisId,
+            new AxisRichRelationalModel(yAxisId, yAxisLegend),
+            [series]
+        );
+
+        Assert.Equal(
+            JsonSerializer.Serialize(rich, _options),
+            JsonSerializer.Serialize(plain, _options)
+        );
+    }
+
+    [Fact]
+    public void RoundTripPlainTypeAndAxes()
+    {
+        Guid typeId = new Guid();
+        IString typeName = new RandomString(new Char('a'), new Char('z'));
+        Guid xAxisId = new Guid();
+        IString xAxisLegend = new RandomString(new Char('a'), new Char('z'));
+        Guid yAxisId = new Guid();
+        IString yAxisLegend = new RandomString(new Char('a'), new Char('z'));
+
+        IChartRichRelationalModel chart = new ChartRichRelationalModel(
+            new Guid(),
+            new RandomString(new Char('a'), new Char('z')),
+            new RandomString(new Char('a'), new Char('z')),
+            typeId,
+            new ChartTypeDouble(typeName),
+            xAxisId,
+            new AxisDouble(xAxisLegend),
+            yAxisId,
+            new AxisDouble(yAxisLegend),
+            []
+        );
+
+        IChartRichRelationalModel deserialized =
+            JsonSerializer.Deserialize<IChartRichRelationalModel>(
+                JsonSerializer.Serialize(chart, _options),
+                _options
+            )!;
+
+        Assert.True(
+            new ChartRichRelationalModelHash(chart).SequenceEqual(
+                new ChartRichRelationalModelHash(deserialized)
+            )
+        );
+        Assert.True(
+            new ChartTypeRichRelationalModelHash(typeId, typeName).SequenceEqual(
+                new ChartTypeRichRelationalModelHash(
+                    (IChartTypeRichRelationalModel)deserialized.Type
+                )
+            )
+        );
+        Assert.True(
+            new AxisRichRelationalModelHash(xAxisId, xAxisLegend).SequenceEqual(
+                new AxisRichRelationalModelHash(
+                    (IAxisRichRelationalModel)deserialized.XAxis
+                )
+            )
+        );
+        Assert.True(
+            new AxisRichRelationalModelHash(yAxisId, yAxisLegend).SequenceEqual(
+                new AxisRichRelationalModelHash(
+                    (IAxisRichRelationalModel)deserialized.YAxis
+                )
+            )
+        );
+    }
+
+    [Fact]
+    public void WritePlainSeriesThrows()
+    {
+        Guid typeId = new Guid();
+        Guid xAxisId = new Guid();
+        Guid yAxisId = new Guid();
+
+        IChartRichRelationalModel chart = new ChartRichRelationalModel(
+            new Guid(),
+            new RandomString(new Char('a'), new Char('z')),
+            new RandomString(new Char('a'), new Char('z')),
+            typeId,
+            new ChartTypeRichRelationalModel(
+                typeId,
+                new RandomString(new Char('a'), new Char('z'))
+            ),
+            xAxisId,
+            new AxisRichRelationalModel(
+                xAxisId,
+                new RandomString(new Char('a'), new Char('z'))
+            ),
+            yAxisId,
+            new AxisRichRelationalModel(
+                yAxisId,
+                new RandomString(new Char('a'), new Char('z'))
+            ),
+            [
+                new ChartSeriesDouble(
+                    new RandomString(new Char('a'), new Char('z')),
+                    new RandomString(new Char('a'), new Char('z')),
+                    new RandomString(new Char('a'), new Char('z')),
+                    new RandomString(new Char('a'), new Char('z')),
+                    new RandomString(new Char('a'), new Char('z'))
+                ),
+            ]
+        );
+
+        Assert.Equal(
+            "A chart series without an Id cannot be written: "
+                + "the series must be an IChartSeriesRichRelationalModel.",
+            Assert.Throws<JsonException>(() => JsonSerializer.Serialize(chart, _options))
+                .Message
+        );
+    }
 }
