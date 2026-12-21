@@ -7,6 +7,20 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [Unreleased]
+
+### Fixed
+
+- **`ChartRichRelationalModelConverter`** no longer throws
+  `InvalidCastException` when the chart's `Type`, `XAxis` or `YAxis` is a
+  plain `IChartType` or `IAxis` rather than a rich relational model. Such a
+  part is written with the chart's `TypeId`, `XAxisId` or `YAxisId` as its
+  `Id`, in exactly the JSON a rich part with that `Id` would produce, and is
+  read back as a rich part. JSON for charts made of rich parts is unchanged.
+- A series that is a plain `IChartSeries` has no `Id`, so writing it now
+  throws a `JsonException` that names the missing `Id` instead of an
+  `InvalidCastException`.
+
 ## [0.1.0-preview.4.0.0] — 2026-12-17
 
 ### Changed
