@@ -23,6 +23,8 @@
 
 `ChartRichRelationalModelAbstractionsConverters` is the entry point — enumerate it to register all converters at once.
 
+`ChartRichRelationalModelConverter` also writes a chart whose `Type`, `XAxis` or `YAxis` is a plain `IChartType` or `IAxis` from `Pure.Chart.Model.Abstractions`: the part gets the chart's `TypeId`, `XAxisId` or `YAxisId` as its `Id`, so the JSON is the same as for a rich part with that `Id`, and it is read back as a rich part. Each series must be an `IChartSeriesRichRelationalModel`; a plain `IChartSeries` has no `Id`, and writing it throws `JsonException`.
+
 A series is written as an object with `Id`, `ChartId`, `Legend`, `XAxisSource`, `YAxisSource`, `LineType` and `Color` (a hex color such as `#1f77b4`). `ChartRichRelationalModelConverter` writes each entry of `Series` in the same shape.
 
 ```json
